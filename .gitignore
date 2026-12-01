@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+
+# macOS & Editor
+.DS_Store
+.vscode/
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Model Weights, Checkpoints & Large Binaries
+qwen_radiology_grpo/
+qwen_vlm_radiology_grpo/
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Datasets & Archives
+data/
+legacy/
+*.zip
+*.tar.gz
+*.csv.gz
+
+# Secrets / Environment
+.env

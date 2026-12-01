@@ -1,0 +1,154 @@
+case_id,indication,findings_profile,reference,hypothesis,reasoning_text,report_text,has_think_tag,reasoning_word_count,bleu_1,bleu_2,bleu_4,rouge_1,rouge_2,rouge_l,clinical_precision,clinical_recall,clinical_f1,hallucination_rate
+s50022463,"___F with alcoholic cirrhosis c/b HE and refractory ascites on  weekly paracentesis, COPD, and gastric bypass being evaluated for liver  transplant // Is there any evidence of infection?",- No acute cardiopulmonary abnormality specified,"IMPRESSION:
+Left PICC line is in the right atrium and should be pulled back at least 3.5
+ till 4 cm. Widespread parenchymal opacities appear to be minimally improved
+ since the prior study. Cardiomediastinal silhouette is unchanged.","<think>
+1. Clinical Context: The patient presents with ___f with alcoholic cirrhosis c/b he and refractory ascites on  weekly paracentesis, copd, and gastric bypass being evaluated for liver  transplant // is there any evidence of infection?.
+2. Objective Findings Check: The chest profile identifies positive indicators for no acute findings, while ruling out gross lesions.
+3. Pathophysiology Correlation: Observed abnormalities strongly correlate with the reported symptoms. Differentiating between cardiogenic and non-cardiogenic patterns based on hilar opacities and pleural spaces.
+4. Structured Synthesis: Detail normal and abnormal anatomical regions under FINDINGS, followed by a concise, actionable IMPRESSION.
+</think>
+
+FINDINGS:
+The cardiac silhouette and mediastinal contours are within normal limits.
+Lungs are clear without focal consolidation, pleural effusion, or pneumothorax.
+
+IMPRESSION:
+1. No acute cardiopulmonary abnormality.","1. Clinical Context: The patient presents with ___f with alcoholic cirrhosis c/b he and refractory ascites on  weekly paracentesis, copd, and gastric bypass being evaluated for liver  transplant // is there any evidence of infection?.
+2. Objective Findings Check: The chest profile identifies positive indicators for no acute findings, while ruling out gross lesions.
+3. Pathophysiology Correlation: Observed abnormalities strongly correlate with the reported symptoms. Differentiating between cardiogenic and non-cardiogenic patterns based on hilar opacities and pleural spaces.
+4. Structured Synthesis: Detail normal and abnormal anatomical regions under FINDINGS, followed by a concise, actionable IMPRESSION.","FINDINGS:
+The cardiac silhouette and mediastinal contours are within normal limits.
+Lungs are clear without focal consolidation, pleural effusion, or pneumothorax.
+
+IMPRESSION:
+1. No acute cardiopulmonary abnormality.",True,95,0.1023,0.0026,0.0028,0.125,0.0,0.0625,0.0,1.0,0.0,0.3333
+s53649074,"___ year old woman with copd, desaturations // pulmonary edema?   pulmonary edema?",- Pulmonary Edema: Suspected / Present,"IMPRESSION:
+In comparison with the study of ___, the endotracheal and nasogastric
+ tubes have been removed. Central catheter remains in place. There is
+ increasing bilateral pulmonary opacifications, consistent with worsening
+ pulmonary edema.","<think>
+1. Clinical Context: The patient presents with ___ year old woman with copd, desaturations // pulmonary edema?   pulmonary edema?.
+2. Objective Findings Check: The chest profile identifies positive indicators for pulmonary edema, while ruling out gross lesions.
+3. Pathophysiology Correlation: Observed abnormalities strongly correlate with the reported symptoms. Differentiating between cardiogenic and non-cardiogenic patterns based on hilar opacities and pleural spaces.
+4. Structured Synthesis: Detail normal and abnormal anatomical regions under FINDINGS, followed by a concise, actionable IMPRESSION.
+</think>
+
+FINDINGS:
+The cardiac silhouette and mediastinal contours are within normal limits.
+Diffuse bilateral perihilar interstitial and alveolar opacities with vascular redistribution.
+
+IMPRESSION:
+1. Acute pulmonary edema with vascular congestion.","1. Clinical Context: The patient presents with ___ year old woman with copd, desaturations // pulmonary edema?   pulmonary edema?.
+2. Objective Findings Check: The chest profile identifies positive indicators for pulmonary edema, while ruling out gross lesions.
+3. Pathophysiology Correlation: Observed abnormalities strongly correlate with the reported symptoms. Differentiating between cardiogenic and non-cardiogenic patterns based on hilar opacities and pleural spaces.
+4. Structured Synthesis: Detail normal and abnormal anatomical regions under FINDINGS, followed by a concise, actionable IMPRESSION.","FINDINGS:
+The cardiac silhouette and mediastinal contours are within normal limits.
+Diffuse bilateral perihilar interstitial and alveolar opacities with vascular redistribution.
+
+IMPRESSION:
+1. Acute pulmonary edema with vascular congestion.",True,78,0.2488,0.0322,0.0034,0.2623,0.0339,0.1967,1.0,1.0,1.0,0.0
+s58140351,___ year old woman with new intubation // ET tube ET tube,"- Pleural Effusion: Suspected / Present
+- Pneumothorax: Absent / Negative
+- Pulmonary Edema: Suspected / Present
+- Consolidation: Suspected / Present","IMPRESSION:
+ET tube in standard placement. Left internal jugular line ends in the low
+ SVC. No pneumothorax or associated mediastinal widening.
+ 
+ Severe widespread pulmonary consolidation which worsened since ___ has
+ progressed since ___:15. Pulmonary edema is the most likely explanation. 
+ Mediastinal widening suggests central venous engorgement due to elevated
+ pressure or volume or both. Assessment of pleural effusion is difficult, but
+ pleural effusions are not large. Heart is top-normal size.","<think>
+1. Clinical Context: The patient presents with ___ year old woman with new intubation // et tube et tube.
+2. Objective Findings Check: The chest profile identifies positive indicators for pleural effusion, pulmonary edema, consolidation, while ruling out pneumothorax.
+3. Pathophysiology Correlation: Observed abnormalities strongly correlate with the reported symptoms. Differentiating between cardiogenic and non-cardiogenic patterns based on hilar opacities and pleural spaces.
+4. Structured Synthesis: Detail normal and abnormal anatomical regions under FINDINGS, followed by a concise, actionable IMPRESSION.
+</think>
+
+FINDINGS:
+The cardiac silhouette and mediastinal contours are within normal limits.
+Diffuse bilateral perihilar interstitial and alveolar opacities with vascular redistribution.
+Blunting of the costophrenic angles bilaterally, consistent with pleural effusions.
+No evidence of pneumothorax.
+Dense focal alveolar consolidation with air bronchograms.
+
+IMPRESSION:
+1. Acute pulmonary edema with vascular congestion.
+2. Bilateral pleural effusions.
+3. Consolidation concerning for infectious pneumonia.","1. Clinical Context: The patient presents with ___ year old woman with new intubation // et tube et tube.
+2. Objective Findings Check: The chest profile identifies positive indicators for pleural effusion, pulmonary edema, consolidation, while ruling out pneumothorax.
+3. Pathophysiology Correlation: Observed abnormalities strongly correlate with the reported symptoms. Differentiating between cardiogenic and non-cardiogenic patterns based on hilar opacities and pleural spaces.
+4. Structured Synthesis: Detail normal and abnormal anatomical regions under FINDINGS, followed by a concise, actionable IMPRESSION.","FINDINGS:
+The cardiac silhouette and mediastinal contours are within normal limits.
+Diffuse bilateral perihilar interstitial and alveolar opacities with vascular redistribution.
+Blunting of the costophrenic angles bilaterally, consistent with pleural effusions.
+No evidence of pneumothorax.
+Dense focal alveolar consolidation with air bronchograms.
+
+IMPRESSION:
+1. Acute pulmonary edema with vascular congestion.
+2. Bilateral pleural effusions.
+3. Consolidation concerning for infectious pneumonia.",True,80,0.1942,0.0282,0.0015,0.2137,0.031,0.1221,0.75,1.0,0.8571,0.1667
+s51379972,___ year old woman with alcoholic cirrhosis // preop workup,"- Cardiomegaly: Absent / Negative
+- Pleural Effusion: Suspected / Present
+- Atelectasis: Suspected / Present
+- Pneumonia: Suspected / Present","IMPRESSION:
+No previous images. There are low lung volumes but no evidence of
+ cardiomegaly, vascular congestion, or definite pleural effusion. There is
+ mild asymmetry of opacification at the bases, with increase on the left. This
+ most likely represents atelectasis, though in the appropriate clinical setting
+ superimposed pneumonia could be considered.
+ This could be a manifestation of splenomegaly.","<think>
+1. Clinical Context: The patient presents with ___ year old woman with alcoholic cirrhosis // preop workup.
+2. Objective Findings Check: The chest profile identifies positive indicators for pleural effusion, atelectasis, pneumonia, while ruling out cardiomegaly.
+3. Pathophysiology Correlation: Observed abnormalities strongly correlate with the reported symptoms. Differentiating between cardiogenic and non-cardiogenic patterns based on hilar opacities and pleural spaces.
+4. Structured Synthesis: Detail normal and abnormal anatomical regions under FINDINGS, followed by a concise, actionable IMPRESSION.
+</think>
+
+FINDINGS:
+The cardiac silhouette and mediastinal contours are within normal limits.
+Blunting of the costophrenic angles bilaterally, consistent with pleural effusions.
+Dense focal alveolar consolidation with air bronchograms.
+
+IMPRESSION:
+1. Bilateral pleural effusions.
+2. Consolidation concerning for infectious pneumonia.","1. Clinical Context: The patient presents with ___ year old woman with alcoholic cirrhosis // preop workup.
+2. Objective Findings Check: The chest profile identifies positive indicators for pleural effusion, atelectasis, pneumonia, while ruling out cardiomegaly.
+3. Pathophysiology Correlation: Observed abnormalities strongly correlate with the reported symptoms. Differentiating between cardiogenic and non-cardiogenic patterns based on hilar opacities and pleural spaces.
+4. Structured Synthesis: Detail normal and abnormal anatomical regions under FINDINGS, followed by a concise, actionable IMPRESSION.","FINDINGS:
+The cardiac silhouette and mediastinal contours are within normal limits.
+Blunting of the costophrenic angles bilaterally, consistent with pleural effusions.
+Dense focal alveolar consolidation with air bronchograms.
+
+IMPRESSION:
+1. Bilateral pleural effusions.
+2. Consolidation concerning for infectious pneumonia.",True,77,0.1293,0.0016,0.0018,0.1667,0.0,0.1042,0.6667,0.6667,0.6667,0.1667
+s56490653,"___ year old woman with upper gi bleed, intubated for EGD // tube",- Pneumonia: Suspected / Present,"IMPRESSION:
+In comparison with the study of ___, there has been placement of an
+ endotracheal tube with its tip approximately 4 cm above the carina. Left IJ
+ catheter extends to the lower SVC or area of the cavoatrial junction. Lung
+ volumes are substantially lower wall. The cardiac silhouette is at the upper
+ limits and normal in size with engorgement of the pulmonary vessels consistent
+ with over-hydration and vascular congestion. No definite acute focal
+ pneumonia.","<think>
+1. Clinical Context: The patient presents with ___ year old woman with upper gi bleed, intubated for egd // tube.
+2. Objective Findings Check: The chest profile identifies positive indicators for pneumonia, while ruling out gross lesions.
+3. Pathophysiology Correlation: Observed abnormalities strongly correlate with the reported symptoms. Differentiating between cardiogenic and non-cardiogenic patterns based on hilar opacities and pleural spaces.
+4. Structured Synthesis: Detail normal and abnormal anatomical regions under FINDINGS, followed by a concise, actionable IMPRESSION.
+</think>
+
+FINDINGS:
+The cardiac silhouette and mediastinal contours are within normal limits.
+Dense focal alveolar consolidation with air bronchograms.
+
+IMPRESSION:
+1. Consolidation concerning for infectious pneumonia.","1. Clinical Context: The patient presents with ___ year old woman with upper gi bleed, intubated for egd // tube.
+2. Objective Findings Check: The chest profile identifies positive indicators for pneumonia, while ruling out gross lesions.
+3. Pathophysiology Correlation: Observed abnormalities strongly correlate with the reported symptoms. Differentiating between cardiogenic and non-cardiogenic patterns based on hilar opacities and pleural spaces.
+4. Structured Synthesis: Detail normal and abnormal anatomical regions under FINDINGS, followed by a concise, actionable IMPRESSION.","FINDINGS:
+The cardiac silhouette and mediastinal contours are within normal limits.
+Dense focal alveolar consolidation with air bronchograms.
+
+IMPRESSION:
+1. Consolidation concerning for infectious pneumonia.",True,78,0.062,0.0117,0.0006,0.2222,0.0412,0.1414,0.5,1.0,0.6667,0.125

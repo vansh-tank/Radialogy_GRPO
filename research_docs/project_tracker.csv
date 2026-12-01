@@ -1,0 +1,89 @@
+Phase,ID,Task,Category,Status,Priority,Details,Dependencies
+Phase 1: Literature Review,1.1,Review X-ray classification models,Research,Done,Must-have,"CheXNet / CheXpert baselines / TorchXRayVision",—
+Phase 1: Literature Review,1.2,Review medical report generation papers,Research,Done,Must-have,"R2Gen / R2GenCMN / MedCLIP / BiomedCLIP",—
+Phase 1: Literature Review,1.3,Review vision-language models in radiology,Research,Done,Must-have,"LLaVA-Med / Med-PaLM M / RadFM",—
+Phase 1: Literature Review,1.4,Review evaluation metrics for radiology reports,Research,Done,Must-have,"BLEU / ROUGE / CheXbert F1 / RadGraph F1 / clinical efficacy",—
+Phase 1: Literature Review,1.5,Review medical VQA and chatbot approaches,Research,Done,Should-have,"Safety guardrails / medical QA datasets",—
+Phase 1: Literature Review,1.6,Research professional radiology reporting standards,Research,Done,Must-have,"ACR guidelines / structured reporting templates",—
+Phase 1: Literature Review,1.7,Review CheXNet (Rajpurkar 2017),Paper Review,Done,Must-have,"DenseNet-121 for chest X-ray classification",—
+Phase 1: Literature Review,1.8,Review CheXpert (Irvin 2019),Paper Review,Done,Must-have,"Large-scale chest X-ray dataset + uncertainty labels",—
+Phase 1: Literature Review,1.9,Review R2Gen (Chen 2020),Paper Review,Done,Must-have,"Memory-driven transformer for report generation",—
+Phase 1: Literature Review,1.10,Review R2GenCMN (Chen 2022),Paper Review,Done,Should-have,"Cross-modal memory networks for report generation",—
+Phase 1: Literature Review,1.11,Review LLaVA-Med (Li 2023),Paper Review,Done,Must-have,"Visual instruction tuning for biomedicine",—
+Phase 1: Literature Review,1.12,Review Med-PaLM M (Tu 2024),Paper Review,Done,Should-have,"Multimodal medical foundation model",—
+Phase 1: Literature Review,1.13,Review BiomedCLIP (Zhang 2023),Paper Review,Done,Must-have,"Domain-specific CLIP for biomedical images",—
+Phase 1: Literature Review,1.14,Review RadFM (Wu 2023),Paper Review,Done,Should-have,"Radiology foundation model",—
+Phase 1: Literature Review,1.15,Study how radiologists write reports in practice,Domain Research,Done,Must-have,"Structure / terminology / clinical workflows",—
+Phase 2: X-Ray Classifier,2.1,Select and preprocess datasets,Data,Not Started,Must-have,"CheXpert / MIMIC-CXR — resize / normalize / 3-channel",—
+
+Phase 2: X-Ray Classifier,2.2,Implement DenseNet-121 baseline (CheXNet),CNN Baseline,Not Started,Must-have,"8M params / ImageNet pretrained / literature baseline",2.1
+Phase 2: X-Ray Classifier,2.3,Implement ResNet-50 baseline,CNN Baseline,Not Started,Nice-to-have,"25M params / classic baseline for completeness",2.1
+Phase 2: X-Ray Classifier,2.4,Implement TorchXRayVision baseline,Medical Pretrained,Not Started,Must-have,"8M params / chest X-ray pretrained / strongest domain model",2.1
+Phase 2: X-Ray Classifier,2.5,Implement EfficientNet-B4,CNN Advanced,Not Started,Must-have,"19M params / best accuracy-compute tradeoff",2.1
+Phase 2: X-Ray Classifier,2.6,Implement ConvNeXt-Tiny,CNN Advanced,Not Started,Should-have,"28M params / modernized CNN competing with ViTs",2.1
+Phase 2: X-Ray Classifier,2.7,Implement ViT-B/16,Vision Transformer,Not Started,Should-have,"86M params / standard ViT / global patch attention",2.1
+Phase 2: X-Ray Classifier,2.8,Implement Swin-Transformer-Tiny,Vision Transformer,Not Started,Must-have,"28M params / shifted window attention / best for localized features",2.1
+Phase 2: X-Ray Classifier,2.9,Implement DeiT-Small,Vision Transformer,Not Started,Should-have,"22M params / data-efficient ViT / knowledge distillation",2.1
+Phase 2: X-Ray Classifier,2.10,Implement BEiT-Base,Vision Transformer,Not Started,Nice-to-have,"86M params / self-supervised pre-trained ViT",2.1
+Phase 2: X-Ray Classifier,2.11,Implement BiomedCLIP (ViT-B/16),Medical Pretrained,Not Started,Should-have,"86M params / CLIP on PubMed image-text / also useful for RAG embeddings",2.1
+Phase 2: X-Ray Classifier,2.12,Implement MedCLIP,Medical Pretrained,Not Started,Nice-to-have,"86M params / contrastive learning on CXR-report pairs",2.1
+Phase 2: X-Ray Classifier,2.13,Implement RAD-DINO,Medical Pretrained,Not Started,Nice-to-have,"22M params / self-supervised ViT on radiology images",2.1
+Phase 2: X-Ray Classifier,2.14,Train all models with stratified 5-fold CV,Training,Not Started,Must-have,"AdamW / cosine scheduler / early stopping / augmentation",2.2-2.13
+Phase 2: X-Ray Classifier,2.15,Generate per-class AUC-ROC / sensitivity / specificity / F1,Evaluation,Not Started,Must-have,"Primary metrics for multi-label classification",2.14
+Phase 2: X-Ray Classifier,2.16,Grad-CAM (CNN) + attention rollout (ViT) visualizations,Interpretability,Not Started,Must-have,"Side-by-side comparison for paper figures",2.14
+Phase 2: X-Ray Classifier,2.17,Build ensemble (top CNN + top ViT),Ensemble,Not Started,Must-have,"Weighted averaging or stacking — expected best overall",2.15
+Phase 2: X-Ray Classifier,2.18,Export structured JSON predictions for LLM input,Integration,Done,Must-have,"Per-pathology probability / severity / confidence → JSON (pipeline_cxr_to_report.py)",2.17
+Phase 3: Report Generation,3.1,Collect and analyze real radiology reports,Data,Done,Must-have,"MIMIC-CXR free-text reports — study style and structure",—
+Phase 3: Report Generation,3.2,Set up PEFT / GRPO training pipeline,Infrastructure,Done,Must-have,"HuggingFace transformers + peft + bitsandbytes + trl (GRPOTrainer)",—
+Phase 3: Report Generation,3.3,Implement Tier 1 — prompt engineering baseline,Baseline,Not Started,Must-have,"Gemini 2.5 Pro / GPT-4o API — upper-bound reference",3.1
+Phase 3: Report Generation,3.4,Fine-tune Tier 2 — GRPO on Qwen2.5-3B,PEFT Primary,Done,Must-have,"3B params / r=16 / 4-bit / DeepSeek-R1 style CoT (<think>) trained via GRPOTrainer",3.1 + 3.2
+Phase 3: Report Generation,3.5,Fine-tune Tier 2 — QLoRA on BioMistral-7B,PEFT Primary,Not Started,Must-have,"7B params / medical pretrained / less domain adaptation needed",3.1 + 3.2
+Phase 3: Report Generation,3.6,Fine-tune Tier 2 — QLoRA on Llama 3.1-8B,PEFT Primary,Not Started,Should-have,"8B params / proven PEFT track record",3.1 + 3.2
+Phase 3: Report Generation,3.7,Fine-tune Tier 2 — QLoRA on Mistral-7B-v0.3,PEFT Primary,Not Started,Nice-to-have,"7B params / reliable fine-tuning baseline",3.1 + 3.2
+Phase 3: Report Generation,3.8,Implement RAG pipeline,RAG,Not Started,Must-have,"PubMedBERT embeddings + FAISS / ChromaDB over MIMIC-CXR reports",3.1
+Phase 3: Report Generation,3.9,Test all tiers with and without RAG,Experiment,Not Started,Must-have,"6-cell comparison matrix (3 tiers x with/without RAG)",3.3-3.8
+Phase 3: Report Generation,3.10,Fine-tune Tier 3 — QLoRA on Qwen2.5-14B,PEFT Stretch,Not Started,Should-have,"14B params / r=32-64 / 4-bit / 32-40GB VRAM / 10-16h A100",3.1 + 3.2
+Phase 3: Report Generation,3.11,Evaluate with automated metrics,Evaluation,Done,Must-have,"BLEU / ROUGE-L / Clinical F1 / Hallucination Rate (evaluate_grpo.py)",3.9
+Phase 3: Report Generation,3.12,Conduct human evaluation with domain experts,Evaluation,Not Started,Must-have,"Accuracy / completeness / clinical utility — expert radiologist review",3.9
+Phase 3: Report Generation,3.13,Document 6-cell comparison matrix,Documentation,Not Started,Must-have,"3 tiers x with/without RAG — main results table for paper",3.11 + 3.12
+Phase 4: Chatbot,4.1,Design chatbot prompt architecture,Design,Not Started,Should-have,"Conversation flow / safety boundaries / system prompt",—
+Phase 4: Chatbot,4.2,Build context injection pipeline,Infrastructure,Not Started,Should-have,"Classifier output + generated report → chat context window",2.18 + 3.9
+Phase 4: Chatbot,4.3,Implement Q&A with best PEFT model,Implementation,Not Started,Should-have,"Reuse best 7B/14B model from Phase 3 with chat system prompt",3.9
+Phase 4: Chatbot,4.4,Add safety guardrails and disclaimers,Safety,Not Started,Must-have,"Uncertainty detection / out-of-scope deflection / physician referral",4.3
+Phase 4: Chatbot,4.5,Build demo UI for conference presentation,UI,Not Started,Should-have,"Simple web interface showing X-ray → report → chat flow",4.3 + 4.4
+Phase 4: Chatbot,4.6,Test with sample cases,Testing,Not Started,Should-have,"Verify accuracy against ground truth reports",4.3
+Phase 5: Evaluation,5.1,Define evaluation protocol,Planning,Not Started,Must-have,"Standardized metrics / test splits / statistical tests",—
+Phase 5: Evaluation,5.2,Run classifier evaluations,Classifier Eval,Not Started,Must-have,"AUC-ROC per class / sensitivity / specificity / F1 / vs CheXNet baseline",2.14
+Phase 5: Evaluation,5.3,Run report generation evaluations,Report Gen Eval,Not Started,Must-have,"BLEU / ROUGE-L / METEOR / CheXbert F1 / RadGraph F1",3.9
+Phase 5: Evaluation,5.4,Run chatbot evaluations,Chatbot Eval,Not Started,Should-have,"Response accuracy / safety compliance / user satisfaction",4.3
+Phase 5: Evaluation,5.5,Arrange expert review sessions,Human Eval,Not Started,Must-have,"Teachers / radiologists review generated reports and chatbot",3.9 + 4.3
+Phase 5: Evaluation,5.6,Compile comparative results tables,Analysis,Not Started,Must-have,"Architecture comparison + 6-cell PEFT matrix + ablations",5.2 + 5.3
+Phase 5: Evaluation,5.7,Statistical significance testing,Analysis,Not Started,Must-have,"Paired bootstrap / McNemar's test across models",5.6
+Phase 6: Paper,6.1,Draft Abstract,Writing,Not Started,Must-have,"Problem / method / key results",5.6
+Phase 6: Paper,6.2,Draft Introduction,Writing,Not Started,Must-have,"Motivation / research gap / contributions",1.1-1.15
+Phase 6: Paper,6.3,Draft Related Work,Writing,Not Started,Must-have,"Comprehensive literature review with citations",1.1-1.15
+Phase 6: Paper,6.4,Draft Methodology,Writing,Not Started,Must-have,"Classifier architecture / PEFT pipeline / RAG / chatbot design",2.18 + 3.9
+Phase 6: Paper,6.5,Draft Experimental Setup,Writing,Not Started,Must-have,"Datasets / preprocessing / training details / hyperparameters",2.14 + 3.9
+Phase 6: Paper,6.6,Draft Results & Discussion,Writing,Not Started,Must-have,"Quantitative + qualitative analysis",5.6
+Phase 6: Paper,6.7,Draft Ablation Studies,Writing,Not Started,Must-have,"LoRA rank sweep / RAG impact / model size / ensemble contribution",5.6
+Phase 6: Paper,6.8,Draft Limitations & Future Work,Writing,Not Started,Must-have,"Honest assessment + next steps",5.6
+Phase 6: Paper,6.9,Internal review with mentors,Review,Not Started,Must-have,"Feedback from teachers / advisors",6.1-6.8
+Phase 6: Paper,6.10,Revise based on feedback,Revision,Not Started,Must-have,"Address reviewer comments",6.9
+Phase 6: Paper,6.11,Format according to conference template,Formatting,Not Started,Must-have,"LaTeX template / page limits / reference style",6.10
+Phase 6: Paper,6.12,Submit to conference,Submission,Not Started,Must-have,"Primary + backup venue",6.11
+Datasets,D.1,Evaluate NIH ChestX-ray14,Dataset,Not Started,Should-have,"112120 images / 14 pathologies / no report text",—
+Datasets,D.2,Evaluate CheXpert,Dataset,Not Started,Must-have,"224316 images / 14 pathologies / no report text",—
+Datasets,D.3,Evaluate MIMIC-CXR,Dataset,Not Started,Must-have,"377110 images / 14 pathologies / free-text reports — IDEAL",—
+Datasets,D.4,Evaluate IU X-Ray,Dataset,Not Started,Should-have,"7470 images / structured report text — good for prototyping",—
+Datasets,D.5,Evaluate PadChest,Dataset,Not Started,Nice-to-have,"160000 images / 174 labels / Spanish reports",—
+Datasets,D.6,Obtain PhysioNet credentialed access for MIMIC-CXR,Access,Not Started,Must-have,"Required for MIMIC-CXR download",—
+Infrastructure,I.1,Secure GPU access,Compute,Done,Must-have,"Lightning AI: H100 80GB / A100 40-80GB / L40S 48GB / L4 24GB. Google Colab: T4 16GB. Compute is NOT a blocker.",—
+Infrastructure,I.2,Estimate training time and cost per phase,Planning,Not Started,Must-have,"Classifier ~2-4h per model on L4/L40S / PEFT 7B ~4-8h on L40S or A100 / PEFT 14B ~10-16h on A100 80GB or H100",—
+Infrastructure,I.3,Identify target conferences and deadlines,Planning,Deferred,Should-have,"DEFERRED TO LAST — will be selected after all experiments are complete based on results",—
+Open Questions,Q.1,Which conference(s) to target?,Decision,Deferred,Should-have,"DEFERRED TO LAST — decide after Phase 5 results are complete",—
+Open Questions,Q.2,MIMIC-CXR access?,Decision,Not Started,Must-have,"Requires PhysioNet credentialed access — application needed",—
+Open Questions,Q.3,GPU compute budget?,Decision,Not Started,Must-have,"Minimum: Colab Pro with A100 40GB",—
+Open Questions,Q.4,Expert reviewers available?,Decision,Not Started,Must-have,"Need radiologists or medical faculty for human evaluation",—
+Open Questions,Q.5,Single paper or split?,Decision,Not Started,Should-have,"One paper covering classifier + report gen OR two separate papers",—
+Open Questions,Q.6,BioMistral-7B vs Qwen2.5-7B — which primary?,Decision,Not Started,Must-have,"Need to benchmark both — decision after Tier 2 experiments",3.4 + 3.5
+Open Questions,Q.7,LoRA rank ablation scope?,Decision,Not Started,Should-have,"r=32 default — include r=8/16/64 sweep for 14B?",—
